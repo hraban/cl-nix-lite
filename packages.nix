@@ -1719,6 +1719,8 @@ in
       ];
     # https://github.com/s-expressionists/Eclector/issues/90
     dontCheckForBrokenSymlinks = true;
+    # Broken since update from `28d2944` to `1088a79`
+    meta.broken = final._lisp.name == "clisp";
     # This directory is unneeded and it messes up some shebang filtering
     # autodetectiong stuff on linux builds.
     preBuild = "rm -rf tools-for-build";
