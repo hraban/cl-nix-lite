@@ -3283,11 +3283,11 @@
     "quri": {
       "flake": false,
       "locked": {
-        "lastModified": 1724261896,
-        "narHash": "sha256-AK54HOWbnBTGWemZJMo84bjOBl4e7azbpy53cd6rOm4=",
+        "lastModified": 1760804097,
+        "narHash": "sha256-qdouF2osgakTjqEsHHOEat1JE5WadI6yb+Jt8XbK6RQ=",
         "owner": "fukamachi",
         "repo": "quri",
-        "rev": "45e0ff7f15a96ae9aef02b977375c6984d57a608",
+        "rev": "903c8a317bbdd66536a5bf25133e738efd9c7eaf",
         "type": "github"
       },
       "original": {
