@@ -495,28 +495,22 @@ in
         split-sequence
         trivia
         trivial-garbage
+        trivial-gray-streams
       ]
-      ++
-        lib.optionals
-          (hasSystem self [
-            "coalton-json"
-            "quil-coalton"
-            "small-coalton-programs"
-            "thih-coalton"
-          ])
-          [
-            coalton
-            json-streams
-          ]
-      ++ lib.optionals (hasSystem self "coalton/benchmarks") [
-        coalton
-        trivial-benchmark
-        yason
-      ]
+      ++ lib.optionals (hasSystem self [
+        "fractal"
+        "parallel-numerics"
+        "quil-coalton"
+        "raytrace"
+        "small-coalton-programs"
+        "thih-coalton"
+      ]) [ coalton ]
       ++ lib.optionals (hasSystem self "coalton/doc") [
         coalton
+        computable-reals
         html-entities
         yason
+        spinneret
       ]
       ++ lib.optionals (self.doCheck or false) (
         lib.optionals (hasSystem self "coalton") [
@@ -524,8 +518,10 @@ in
           coalton-examples
         ]
         ++ lib.optionals (hasSystem self [
-          "coalton-json"
+          "fractal"
+          "parallel-numerics"
           "quil-coalton"
+          "raytrace"
           "small-coalton-programs"
           "thih-coalton"
         ]) [ fiasco ]
@@ -544,30 +540,34 @@ in
     preBuild =
       let
         testDirectories = [
-          "$PWD/examples/coalton-json"
+          "$PWD/examples/fractal"
+          "$PWD/examples/parallel-numerics"
           "$PWD/examples/quil-coalton"
+          "$PWD/examples/raytrace"
           "$PWD/examples/small-coalton-programs"
           "$PWD/examples/thih"
         ];
-        testPaths = b.concatStringsSep ":" testDirectories;
+        testPaths = lib.concatStringsSep ":" testDirectories;
       in
       ''
         export CL_SOURCE_REGISTRY="${testPaths}:$CL_SOURCE_REGISTRY"
       '';
-    # Broken since the last update and I can’t exactly figure out why.
-    meta.broken = true;
   });
 
   coalton-examples = coalton.overrideAttrs {
     lispSystems = [
-      "coalton-json"
+      "fractal"
+      "parallel-numerics"
       "quil-coalton"
+      "raytrace"
       "small-coalton-programs"
       "thih-coalton"
     ];
-  };
 
-  coalton-benchmarks = coalton.overrideAttrs { lispSystems = [ "coalton/benchmarks" ]; };
+    # There's no sdl2 package to use with fractal.
+    # I don't feel like fixing this because I don't need the examples system.
+    meta.broken = true;
+  };
 
   coalton-doc = coalton.overrideAttrs { lispSystems = [ "coalton/doc" ]; };
 
