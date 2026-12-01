@@ -590,7 +590,7 @@
       flake = false;
     };
     html-encode = rec {
-      url = "http://beta.quicklisp.org/orphans/html-encode-1.2.tgz";
+      url = "https://beta.quicklisp.org/orphans/html-encode-1.2.tgz";
       flake = false;
     };
     html-entities = {

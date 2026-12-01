@@ -2090,11 +2090,11 @@
         "lastModified": 1137865318,
         "narHash": "sha256-qw2CstJIDteQC4N1eQEsD9+HRm1i9GP/XjjIZXtZr/k=",
         "type": "tarball",
-        "url": "http://beta.quicklisp.org/orphans/html-encode-1.2.tgz"
+        "url": "https://beta.quicklisp.org/orphans/html-encode-1.2.tgz"
       },
       "original": {
         "type": "tarball",
-        "url": "http://beta.quicklisp.org/orphans/html-encode-1.2.tgz"
+        "url": "https://beta.quicklisp.org/orphans/html-encode-1.2.tgz"
       }
     },
     "html-entities": {
