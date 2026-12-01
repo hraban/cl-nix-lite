@@ -199,15 +199,12 @@ let
 
             runHook postCheck
           '';
-        # Put this one at the very end because we don’t override the
-        # user-specified shellHook; we extend it, if it exists. So this is a
-        # non-destructive operation.
         shellHook =
           let
             allDepsNames = utils.normaliseStrings (utils.flatMap (d: d.lispSystems) myDeps);
             allDepsHumanReadable = lib.concatStringsSep ", " allDepsNames;
           in
-          args.shellHook or ''
+          ''
             eval "$setAsdfPathPhase"
             >&2 cat <<EOF
             Lisp dependencies available to ASDF: ${allDepsHumanReadable}.
