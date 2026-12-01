@@ -870,11 +870,11 @@
     "cl-plus-ssl": {
       "flake": false,
       "locked": {
-        "lastModified": 1766199632,
-        "narHash": "sha256-w5lUwPwxE7ro+jkrH63pbLPFzRNZc6lwTM8qdy7urQU=",
+        "lastModified": 1791441680,
+        "narHash": "sha256-oDHxEMIqFw1rZjBR9eR7Qvlbri8kI5VcMzM3KajQbUw=",
         "owner": "cl-plus-ssl",
         "repo": "cl-plus-ssl",
-        "rev": "e9de2ca650137bc92d1ac32224165354b3bd820d",
+        "rev": "ea746aad535227da1144e49ae2a564e9c1a26f64",
         "type": "github"
       },
       "original": {
