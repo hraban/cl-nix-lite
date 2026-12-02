@@ -37,31 +37,32 @@ jobs:
     # Only bother actually building derivations that are not yet in the
     # store. This prevents nix-build from downloading all built binaries from
     # the store only to discard them immediately afterwards.
-    - name: nix flake check
+    - name: Run package checks
       # Inspired by
       # https://github.com/divnix/std-action/blob/5ead0a37047d44137f950247ee4d3e26fda291d7/run/build-uncached-extractor.sed
       # Works on both BSD (Darwin) and GNU sed. Prints every store path
       # following “.. will be built:”.
       run: |
         set -euo pipefail
-        nix build --no-link --dry-run --impure --expr 'let f = builtins.getFlake "git+file://${toString ./.}"; in f.checks.${builtins.currentSystem}' 2>&1 | \
-          tee /tmp/nix-build.out | \
-          sed -ne '/will be built:$/ {
-            # label
-            :b
-            # next line
-            n
-            # If the line is indented, it’s a store path
-            /^ /{
-              # Print it
-              p
-              # goto label b
-              bb
-            }
-          }' | \
-          sed -e 's/$/^*/' | \
-          xargs -r nix build --keep-going --print-build-logs --no-link
-    - name: Run flake based checks
+        nix build --no-link --dry-run --json --impure --expr '
+          let
+            checks = (builtins.getFlake "git+file://${toString ./.}").checks.${builtins.currentSystem};
+          in
+          (builtins.map (name: checks.${name}) (
+            builtins.filter
+              (
+                name:
+                if (builtins.tryEval (builtins.seq checks.${name}.drvPath true)).success then
+                  true
+                else
+                  builtins.trace "skipping ${name}" false
+              )
+
+              (builtins.attrNames checks)
+          ))' 2>/tmp/nix-build.out | \
+          jq -r 'map(.outputs.out) | .[]'
+          nix build --keep-going --print-build-logs --no-link --stdin
+    - name: Run flake example checks
       run: |
         for example in examples/flakes/* ; do
           (
