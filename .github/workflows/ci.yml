@@ -61,12 +61,12 @@ jobs:
 
               (builtins.attrNames checks)
           ))' 2>/tmp/nix-build.out |
-          jq -r 'map(.outputs.out) | .[]' |
-          while IFS= read -r line; do
-            if nix path-info --store https://cl-nix-lite.cachix.org "$line" >/dev/null 2>&1; then
-              echo "Skipping cached $line" >> /tmp/nix-build.out
+          jq -r '.[] | "\(.drvPath) \(.outputs.out)"' |
+          while read -r drv path; do
+            if nix path-info --store https://cl-nix-lite.cachix.org "$path" >/dev/null 2>&1; then
+              echo "Skipping cached $path" >> /tmp/nix-build.out
             else
-              echo "$line"
+              echo "$drv"
             fi
           done |
           nix build --keep-going --print-build-logs --no-link --stdin
