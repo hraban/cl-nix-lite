@@ -3331,11 +3331,11 @@
     "reblocks-ui": {
       "flake": false,
       "locked": {
-        "lastModified": 1747565484,
-        "narHash": "sha256-gv/Rm2oiqvMLHD1ERY241wBROtrfE6YTvPEBV3ipgJQ=",
+        "lastModified": 1787435141,
+        "narHash": "sha256-hg2w+0uFJpl5/tVGM7C5kCo8pXmp9uJQp2pFHsrLioU=",
         "owner": "40ants",
         "repo": "reblocks-ui",
-        "rev": "a9779313def0d362840e0fab990034cd999b6b07",
+        "rev": "b7f6e66282a9ff9032fbb7e0568c1fec16c3bf38",
         "type": "github"
       },
       "original": {
