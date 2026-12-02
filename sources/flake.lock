@@ -2071,11 +2071,11 @@
     "history-tree": {
       "flake": false,
       "locked": {
-        "lastModified": 1727438005,
-        "narHash": "sha256-lo/dsAfCpH9J7lZ6m47sa6e7bOn6VjnpHQ09v4D8Ra0=",
+        "lastModified": 1735848839,
+        "narHash": "sha256-5/4iCa1jAjnjiBkd54UQzwZgIndhdffQbbJLawGhZSI=",
         "owner": "atlas-engineer",
         "repo": "history-tree",
-        "rev": "f91e7eac945dc46dcc42caf1cbc1bd96c3a5d8f8",
+        "rev": "4a1ced8bf1a649a34c85b3a97304cd10d7db5354",
         "type": "github"
       },
       "original": {
