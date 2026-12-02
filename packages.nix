@@ -526,17 +526,6 @@ in
           "thih-coalton"
         ]) [ fiasco ]
       );
-    # Technically coalton is always a dependency so any derivation will always
-    # include coalton so this could just hard-code the list, but I like to be
-    # explicit about it for the sake of clarity.
-    propagatedBuildInputs = lib.optionals (hasSystem self "coalton") [
-      # Actual dependencies
-      pkgs.mpfr
-      pkgs.libuv
-      # For the dynamic loading setup hook, even though we don’t even use
-      # CFFI. Needs better UX.
-      cffi
-    ];
     preBuild =
       let
         testDirectories = [
