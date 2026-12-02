@@ -44,6 +44,7 @@ jobs:
       # following “.. will be built:”.
       run: |
         set -euo pipefail
+
         nix build --no-link --dry-run --json --impure --expr '
           let
             checks = (builtins.getFlake "git+file://${toString ./.}").checks.${builtins.currentSystem};
@@ -59,8 +60,15 @@ jobs:
               )
 
               (builtins.attrNames checks)
-          ))' 2>/tmp/nix-build.out | \
-          jq -r 'map(.outputs.out) | .[]'
+          ))' 2>/tmp/nix-build.out |
+          jq -r 'map(.outputs.out) | .[]' |
+          while IFS= read -r line; do
+            if nix path-info --store https://cl-nix-lite.cachix.org "$line" >/dev/null 2>&1; then
+              echo "Skipping cached $line" >> /tmp/nix-build.out
+            else
+              echo "$line"
+            fi
+          done |
           nix build --keep-going --print-build-logs --no-link --stdin
     - name: Run flake example checks
       run: |
