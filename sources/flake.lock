@@ -1333,6 +1333,22 @@
         "type": "github"
       }
     },
+    "coalton-io": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795980952,
+        "narHash": "sha256-R8wZBDyU53jC7wIVXo47P3WGcBP28wtKlNlYfMQ/CyM=",
+        "owner": "Jason94",
+        "repo": "coalton-io",
+        "rev": "d1bdef14616ccba154297f2aee72a0eff62523f8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Jason94",
+        "repo": "coalton-io",
+        "type": "github"
+      }
+    },
     "collectors": {
       "flake": false,
       "locked": {
@@ -3509,6 +3525,7 @@
         "clunit": "clunit",
         "clunit2": "clunit2",
         "coalton": "coalton",
+        "coalton-io": "coalton-io",
         "collectors": "collectors",
         "colorize": "colorize",
         "common-doc": "common-doc",

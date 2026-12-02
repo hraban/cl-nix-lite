@@ -405,6 +405,10 @@
       url = "github:coalton-lang/coalton";
       flake = false;
     };
+    coalton-io = {
+      url = "github:Jason94/coalton-io";
+      flake = false;
+    };
     collectors = {
       url = "github:AccelerationNet/collectors";
       flake = false;
