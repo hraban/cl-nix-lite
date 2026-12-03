@@ -515,6 +515,9 @@ in
       ++ lib.optionals (self.doCheck or false) (
         lib.optionals (hasSystem self "coalton") [
           fiasco
+          html-entities
+          yason
+          spinneret
           # XXX: Removed because this causes CI checks to fail.
           # coalton-examples
         ]
