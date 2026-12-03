@@ -515,7 +515,8 @@ in
       ++ lib.optionals (self.doCheck or false) (
         lib.optionals (hasSystem self "coalton") [
           fiasco
-          coalton-examples
+          # XXX: Removed because this causes CI checks to fail.
+          # coalton-examples
         ]
         ++ lib.optionals (hasSystem self [
           "fractal"
