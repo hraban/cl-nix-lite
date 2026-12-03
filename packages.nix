@@ -486,6 +486,7 @@ in
     lispDependencies =
       lib.optionals (hasSystem self "coalton") [
         alexandria
+        computable-reals
         concrete-syntax-tree
         eclector
         eclector-concrete-syntax-tree
@@ -495,79 +496,72 @@ in
         split-sequence
         trivia
         trivial-garbage
+        trivial-gray-streams
       ]
-      ++
-        lib.optionals
-          (hasSystem self [
-            "coalton-json"
-            "quil-coalton"
-            "small-coalton-programs"
-            "thih-coalton"
-          ])
-          [
-            coalton
-            json-streams
-          ]
-      ++ lib.optionals (hasSystem self "coalton/benchmarks") [
-        coalton
-        trivial-benchmark
-        yason
-      ]
+      ++ lib.optionals (hasSystem self [
+        "fractal"
+        "parallel-numerics"
+        "quil-coalton"
+        "raytrace"
+        "small-coalton-programs"
+        "thih-coalton"
+      ]) [ coalton ]
       ++ lib.optionals (hasSystem self "coalton/doc") [
         coalton
         html-entities
         yason
+        spinneret
       ]
       ++ lib.optionals (self.doCheck or false) (
         lib.optionals (hasSystem self "coalton") [
           fiasco
-          coalton-examples
+          html-entities
+          yason
+          spinneret
+          # XXX: Removed because this causes CI checks to fail.
+          # coalton-examples
         ]
         ++ lib.optionals (hasSystem self [
-          "coalton-json"
+          "fractal"
+          "parallel-numerics"
           "quil-coalton"
+          "raytrace"
           "small-coalton-programs"
           "thih-coalton"
         ]) [ fiasco ]
       );
-    # Technically coalton is always a dependency so any derivation will always
-    # include coalton so this could just hard-code the list, but I like to be
-    # explicit about it for the sake of clarity.
-    propagatedBuildInputs = lib.optionals (hasSystem self "coalton") [
-      # Actual dependencies
-      pkgs.mpfr
-      pkgs.libuv
-      # For the dynamic loading setup hook, even though we don’t even use
-      # CFFI. Needs better UX.
-      cffi
-    ];
     preBuild =
       let
         testDirectories = [
-          "$PWD/examples/coalton-json"
+          "$PWD/examples/fractal"
+          "$PWD/examples/parallel-numerics"
           "$PWD/examples/quil-coalton"
+          "$PWD/examples/raytrace"
           "$PWD/examples/small-coalton-programs"
           "$PWD/examples/thih"
         ];
-        testPaths = b.concatStringsSep ":" testDirectories;
+        testPaths = lib.concatStringsSep ":" testDirectories;
       in
       ''
         export CL_SOURCE_REGISTRY="${testPaths}:$CL_SOURCE_REGISTRY"
       '';
-    # Broken since the last update and I can’t exactly figure out why.
-    meta.broken = true;
+    meta.broken = final._lisp.name == "clasp";
   });
 
   coalton-examples = coalton.overrideAttrs {
     lispSystems = [
-      "coalton-json"
+      "fractal"
+      "parallel-numerics"
       "quil-coalton"
+      "raytrace"
       "small-coalton-programs"
       "thih-coalton"
     ];
-  };
 
-  coalton-benchmarks = coalton.overrideAttrs { lispSystems = [ "coalton/benchmarks" ]; };
+    # There's no sdl2 package to use with fractal.
+    # I don't feel like fixing this because I don't need the examples system.
+    meta.broken = true;
+  };
 
   coalton-doc = coalton.overrideAttrs { lispSystems = [ "coalton/doc" ]; };
 

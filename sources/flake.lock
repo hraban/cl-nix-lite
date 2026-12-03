@@ -1272,11 +1272,11 @@
     "coalton": {
       "flake": false,
       "locked": {
-        "lastModified": 1728005237,
-        "narHash": "sha256-E9ikFxdJYfDFgShpXGgC0r7yPBWA4Ajk5C3Fqia4a5k=",
+        "lastModified": 1796279787,
+        "narHash": "sha256-PYAcZ9yCUdTgPesEZWW3ZOYoC706gabeWbf6MSogSas=",
         "owner": "coalton-lang",
         "repo": "coalton",
-        "rev": "ab5f6abc101864f4a9d7acb47d8471f1a2066847",
+        "rev": "285da224e01b957c527c5832156705134724be60",
         "type": "github"
       },
       "original": {
