@@ -545,6 +545,7 @@ in
       ''
         export CL_SOURCE_REGISTRY="${testPaths}:$CL_SOURCE_REGISTRY"
       '';
+    meta.broken = final._lisp.name == "clasp";
   });
 
   coalton-examples = coalton.overrideAttrs {
