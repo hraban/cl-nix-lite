@@ -2071,11 +2071,11 @@
     "history-tree": {
       "flake": false,
       "locked": {
-        "lastModified": 1727438005,
-        "narHash": "sha256-lo/dsAfCpH9J7lZ6m47sa6e7bOn6VjnpHQ09v4D8Ra0=",
+        "lastModified": 1735848839,
+        "narHash": "sha256-5/4iCa1jAjnjiBkd54UQzwZgIndhdffQbbJLawGhZSI=",
         "owner": "atlas-engineer",
         "repo": "history-tree",
-        "rev": "f91e7eac945dc46dcc42caf1cbc1bd96c3a5d8f8",
+        "rev": "4a1ced8bf1a649a34c85b3a97304cd10d7db5354",
         "type": "github"
       },
       "original": {
@@ -3331,11 +3331,11 @@
     "reblocks-ui": {
       "flake": false,
       "locked": {
-        "lastModified": 1747565484,
-        "narHash": "sha256-gv/Rm2oiqvMLHD1ERY241wBROtrfE6YTvPEBV3ipgJQ=",
+        "lastModified": 1787435141,
+        "narHash": "sha256-hg2w+0uFJpl5/tVGM7C5kCo8pXmp9uJQp2pFHsrLioU=",
         "owner": "40ants",
         "repo": "reblocks-ui",
-        "rev": "a9779313def0d362840e0fab990034cd999b6b07",
+        "rev": "b7f6e66282a9ff9032fbb7e0568c1fec16c3bf38",
         "type": "github"
       },
       "original": {
@@ -4737,11 +4737,11 @@
     "x_40ants-asdf-system": {
       "flake": false,
       "locked": {
-        "lastModified": 1740407216,
-        "narHash": "sha256-l+erQq4pnbosram+HiPB4NygqLalfW8rabkTdr53P5Q=",
+        "lastModified": 1787435653,
+        "narHash": "sha256-u+d7VU9T1ehm5SQVR2G5ngB2pkviskzDC/3ckWgKTQA=",
         "owner": "40ants",
         "repo": "40ants-asdf-system",
-        "rev": "492bc9b09c100593ceec8375899addcbffa573cc",
+        "rev": "ff5ecadf98c33dc164e4ac98c022ae86f33ce2ea",
         "type": "github"
       },
       "original": {
