@@ -486,6 +486,7 @@ in
     lispDependencies =
       lib.optionals (hasSystem self "coalton") [
         alexandria
+        computable-reals
         concrete-syntax-tree
         eclector
         eclector-concrete-syntax-tree
@@ -507,7 +508,6 @@ in
       ]) [ coalton ]
       ++ lib.optionals (hasSystem self "coalton/doc") [
         coalton
-        computable-reals
         html-entities
         yason
         spinneret
