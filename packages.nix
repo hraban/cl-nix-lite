@@ -380,6 +380,12 @@ in
     ;
   });
 
+  bobbin = lispDerivation (self: {
+    lispSystem = "bobbin";
+    src = sources.bobbin;
+    lispDependencies = [ split-sequence ] ++ lib.optionals (self.doCheck or false) [ final."1am" ];
+  });
+
   cffi = lispDerivation (self: {
     name = "cffi";
     src = sources.cffi;
@@ -1122,6 +1128,11 @@ in
       || final._lisp.name != "sbcl";
   });
 
+  cl-reexport = lispDerivation (self: {
+    lispSystem = "cl-reexport";
+    src = sources.cl-reexport;
+    lispDependencies = [ alexandria ] ++ lib.optionals (self.doCheck or false) [ prove ];
+  });
   cl-slice = lispDerivation (self: {
     lispSystem = "cl-slice";
     src = sources.cl-slice;
@@ -1297,6 +1308,18 @@ in
       "clack-test"
     ];
   };
+
+  clingon = lispDerivation (self: {
+    lispSystem = "clingon";
+    src = sources.clingon;
+    lispDependencies = [
+      bobbin
+      cl-reexport
+      split-sequence
+      with-user-abort
+    ]
+    ++ lib.optionals (self.doCheck or false) [ rove ];
+  });
 
   closer-mop = lispify "closer-mop" [ ];
 
@@ -3615,6 +3638,8 @@ in
     src = sources.with-output-to-stream;
     meta.broken = self.doCheck or false;
   });
+
+  with-user-abort = lispify "with-user-abort" [ ];
 
   wu-decimal = lispify "wu-decimal" [ ];
 
