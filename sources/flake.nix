@@ -139,6 +139,10 @@
       url = "github:orthecreedence/blackbird";
       flake = false;
     };
+    bobbin = {
+      url = "github:sjl/bobbin";
+      flake = false;
+    };
     bordeaux-threads = {
       url = "github:sionescu/bordeaux-threads";
       flake = false;
@@ -315,6 +319,10 @@
       url = "github:vseloved/cl-redis";
       flake = false;
     };
+    cl-reexport = {
+      url = "github:takagi/cl-reexport";
+      flake = false;
+    };
     cl-routes = {
       url = "github:archimag/cl-routes";
       flake = false;
@@ -371,6 +379,10 @@
     };
     clack = {
       url = "github:fukamachi/clack";
+      flake = false;
+    };
+    clingon = {
+      url = "github:dnaeon/clingon";
       flake = false;
     };
     closer-mop = {
@@ -1164,6 +1176,10 @@
     # TODO: Somehow create a versioned URL from this.
     with-output-to-stream = {
       url = "tarball+https://tarballs.hexstreamsoft.com/libraries/latest/with-output-to-stream_latest.tar.gz";
+      flake = false;
+    };
+    with-user-abort = {
+      url = "github:compufox/with-user-abort";
       flake = false;
     };
     wu-decimal = {

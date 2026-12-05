@@ -303,6 +303,22 @@
         "type": "github"
       }
     },
+    "bobbin": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1579050612,
+        "narHash": "sha256-1coatl8PUpAbLXK30x1xGjNaVi6A/MVU4d3uxRA/nAo=",
+        "owner": "sjl",
+        "repo": "bobbin",
+        "rev": "b454e8241b24ceab674eeeae464c8082b1b6d8ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sjl",
+        "repo": "bobbin",
+        "type": "github"
+      }
+    },
     "bordeaux-threads": {
       "flake": false,
       "locked": {
@@ -980,6 +996,22 @@
         "type": "github"
       }
     },
+    "cl-reexport": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1613706788,
+        "narHash": "sha256-DGOShr4wB4VoSnJqqg09dtoEZRS1+oOqgBVOFsc3igo=",
+        "owner": "takagi",
+        "repo": "cl-reexport",
+        "rev": "03ad7a0e7307e510b3b25a622d3c5f8a077879b4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "takagi",
+        "repo": "cl-reexport",
+        "type": "github"
+      }
+    },
     "cl-routes": {
       "flake": false,
       "locked": {
@@ -1202,6 +1234,22 @@
       "original": {
         "owner": "fukamachi",
         "repo": "clack",
+        "type": "github"
+      }
+    },
+    "clingon": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796382234,
+        "narHash": "sha256-BUr66im3bnDW5QKtV092L5LsJykEIewFeyKJEKQOAio=",
+        "owner": "dnaeon",
+        "repo": "clingon",
+        "rev": "03388b856ef10541a37e01453ea2950780dadbe7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dnaeon",
+        "repo": "clingon",
         "type": "github"
       }
     },
@@ -3397,6 +3445,7 @@
         "autoload": "autoload",
         "babel": "babel",
         "blackbird": "blackbird",
+        "bobbin": "bobbin",
         "bordeaux-threads": "bordeaux-threads",
         "bordeaux-threads-v1": "bordeaux-threads-v1",
         "calispel": "calispel",
@@ -3439,6 +3488,7 @@
         "cl-quickcheck": "cl-quickcheck",
         "cl-reactive": "cl-reactive",
         "cl-redis": "cl-redis",
+        "cl-reexport": "cl-reexport",
         "cl-routes": "cl-routes",
         "cl-slice": "cl-slice",
         "cl-speedy-queue": "cl-speedy-queue",
@@ -3453,6 +3503,7 @@
         "cl-who": "cl-who",
         "cl-zstd": "cl-zstd",
         "clack": "clack",
+        "clingon": "clingon",
         "closer-mop": "closer-mop",
         "clss": "clss",
         "clunit": "clunit",
@@ -3651,6 +3702,7 @@
         "which": "which",
         "wild-package-inferred-system": "wild-package-inferred-system",
         "with-output-to-stream": "with-output-to-stream",
+        "with-user-abort": "with-user-abort",
         "wu-decimal": "wu-decimal",
         "x_1am": "x_1am",
         "x_3bmd": "x_3bmd",
@@ -4651,6 +4703,22 @@
       "original": {
         "type": "tarball",
         "url": "https://tarballs.hexstreamsoft.com/libraries/latest/with-output-to-stream_latest.tar.gz"
+      }
+    },
+    "with-user-abort": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1675192630,
+        "narHash": "sha256-EqUG51tWky6yjZPrdvGrE6XQgBOV/jPC3xPNJlKlLXo=",
+        "owner": "compufox",
+        "repo": "with-user-abort",
+        "rev": "a3db02eff122aa12c6e9c46eee5633fcb1022667",
+        "type": "github"
+      },
+      "original": {
+        "owner": "compufox",
+        "repo": "with-user-abort",
+        "type": "github"
       }
     },
     "wu-decimal": {
