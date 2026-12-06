@@ -3738,11 +3738,11 @@
     "rove": {
       "flake": false,
       "locked": {
-        "lastModified": 1780982426,
-        "narHash": "sha256-+v0cn/JsrdDNxvyZ4cRuNDIDECISb3O8nVrAc6cfdQ4=",
+        "lastModified": 1791374456,
+        "narHash": "sha256-Qjod8MudQRdLPHApAv9wPvg3bTTKxNtdoTtIEfycjRY=",
         "owner": "fukamachi",
         "repo": "rove",
-        "rev": "52b04eaa4a079d753fdf49e793a52d5fe1f61836",
+        "rev": "ad016fa6762debe0dbf8f131c63555353ae5dd42",
         "type": "github"
       },
       "original": {
