@@ -504,6 +504,10 @@ in
         trivial-garbage
         trivial-gray-streams
       ]
+      ++ lib.optionals (hasSystem self "coalton/testing") [
+        coalton
+        fiasco
+      ]
       ++ lib.optionals (hasSystem self [
         "fractal"
         "parallel-numerics"
@@ -571,12 +575,15 @@ in
 
   coalton-doc = coalton.overrideAttrs { lispSystems = [ "coalton/doc" ]; };
 
+  coalton-testing = coalton.overrideAttrs { lispSystems = [ "coalton/testing" ]; };
+
   coalton-io = lispDerivation (self: {
     lispSystem = "coalton-io";
     src = sources.coalton-io;
     version = "0.3";
     lispDependencies = [
       coalton
+      coalton-testing
       named-readtables
       atomics
       usocket
