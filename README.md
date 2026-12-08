@@ -566,6 +566,10 @@ But perhaps the most important reason to omit QL is “because there are already
 
 [ASDF best practices]: https://github.com/fare/asdf/blob/master/doc/best_practices.md
 
+## Authors
+
+Mainly developed by Hraban Luyat, + a lot of great maintenance work by Judah Sotomayor.
+
 ## License
 
 Copyright © 2022–2024  Hraban Luyat
