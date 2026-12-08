@@ -583,13 +583,15 @@ in
     version = "0.3";
     lispDependencies = [
       coalton
-      coalton-testing
       named-readtables
       atomics
       usocket
       usocket-server
     ]
-    ++ lib.optionals (self.doCheck or false) [ fiasco ];
+    ++ lib.optionals (self.doCheck or false) [
+      coalton-testing
+      fiasco
+    ];
   });
 
   circular-streams = lispDerivation (self: {
