@@ -406,7 +406,7 @@
       flake = false;
     };
     coalton-io = {
-      url = "github:Jason94/coalton-io";
+      url = "github:judah-sotomayor/coalton-io";
       flake = false;
     };
     collectors = {
