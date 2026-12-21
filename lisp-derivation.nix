@@ -86,16 +86,13 @@ let
         lispBuildOp ? (
           [ "asdf:make" ] ++ lib.optionals (lisp.name == "ecl") [ "asdf:operate 'asdf:lib-op" ]
         ),
+
+        lispDependencies ? [ ],
         src,
         ...
       }:
       assert (args ? lispSystem) != (args ? lispSystems);
       let
-        lispDependencies =
-          (args.lispDependencies or [ ])
-          # lispCheckDependencies is deprecated and will be removed in a
-          # future version.  Do not use.
-          ++ lib.optionals (finalAttrs.doCheck or false) (args.lispCheckDependencies or [ ]);
         lispSystems = args.lispSystems or [ args.lispSystem ];
         myOrigSrc = utils.derivPath src;
         name = args.name or (lib.concatStringsSep "_" finalAttrs.lispSystems);
@@ -154,7 +151,10 @@ let
         src = deps.${myOrigSrc};
         passthru = {
           lisp = lisp;
-          _origLispDependencies = lispDependencies;
+          _origLispDependencies =
+            (finalAttrs.lispDependencies or lispDependencies)
+            # XXX: lispCheckDependencies is deprecated and will be removed.
+            ++ lib.optionals (finalAttrs.doCheck or false) (args.lispCheckDependencies or [ ]);
           _origLispSystems = lispSystems;
           _origSrc = myOrigSrc;
           _allDeps = myDeps;
