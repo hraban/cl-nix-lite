@@ -389,7 +389,7 @@ in
   cffi = lispDerivation (self: {
     name = "cffi";
     src = sources.cffi;
-    patches = ./patches/clffi-libffi-no-darwin-carevout.patch;
+    patches = [ ./patches/clffi-libffi-no-darwin-carevout.patch ];
     lispSystems = [ "cffi" ] ++ lib.optionals (self.doCheck or false) [ "cffi-grovel" ];
     # I don’t know if cffi-libffi is external but it doesn’t seem to be
     # so just leave it for now.
@@ -3287,7 +3287,7 @@ in
     lispSystem = "swank";
     # The Swank Lisp system is bundled with SLIME
     src = sources.slime;
-    patches = ./patches/slime-fix-swank-loader-fasl-cache-pwd.diff;
+    patches = [ ./patches/slime-fix-swank-loader-fasl-cache-pwd.diff ];
   };
 
   symbol-munger = lispDerivation (self: {
