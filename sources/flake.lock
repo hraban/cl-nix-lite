@@ -4248,11 +4248,11 @@
     "trivial-features": {
       "flake": false,
       "locked": {
-        "lastModified": 1738142020,
-        "narHash": "sha256-2KxtbGtnlf6JgWDlX7LVdvaWCsPOUxb2aIZnrYvndGQ=",
+        "lastModified": 1797577480,
+        "narHash": "sha256-NbBm17d57UXqMU4DBBIEBPwNwRFkQO8xsz5MUXs9q8g=",
         "owner": "trivial-features",
         "repo": "trivial-features",
-        "rev": "18a5cfafa5ca2565f4297d1d986409facff68f00",
+        "rev": "a0cac2580de8e4a129485ccf08276a996958fdc0",
         "type": "github"
       },
       "original": {
