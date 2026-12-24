@@ -3315,11 +3315,11 @@
     "quickhull": {
       "flake": false,
       "locked": {
-        "lastModified": 1700960675,
-        "narHash": "sha256-9a7TZFisUrep5iuF4F8U7+NRrko88dmchVq8NgTGJKA=",
+        "lastModified": 1755082703,
+        "narHash": "sha256-QRA/bDawUljcaYJ2MO1AvDxqtAx73Se3p17gvIoVa18=",
         "owner": "Shirakumo",
         "repo": "quickhull",
-        "rev": "f128f178a659ca8e780c9afac390888d4ea5cf02",
+        "rev": "64350a1a68c4ff74b25ca6edcb24872b0e2edde8",
         "type": "github"
       },
       "original": {
