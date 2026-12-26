@@ -38,9 +38,10 @@ let
       name: system:
       builtins.toFile (lib.strings.sanitizeDerivationName "asdf-build-${name}.lisp") ''
         (require "asdf")
+        (let ((*compile-print* t))
         ${builtins.concatStringsSep "\n" (
           map lispAsdfOp (lib.cartesianProduct { inherit operation system; })
-        )}
+        )})
       '';
 
   # [a] -> [a] -> Boolean
