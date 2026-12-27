@@ -64,7 +64,7 @@
                 packages = lib.mkOption {
                   description = "lisp module packages overlay for this flake";
                   default = _: _: { };
-                  type = with lib.types; either path anything;
+                  type = lib.types.raw;
                 };
                 _examples = lib.mkOption {
                   description = "Full set of cl-nix-lite example derivations, for testing";
