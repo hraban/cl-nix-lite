@@ -93,7 +93,7 @@ let
       }:
       assert (args ? lispSystem) != (args ? lispSystems);
       let
-        lispSystems = args.lispSystems or [ args.lispSystem ];
+        lispSystems = if finalAttrs ? lispSystem then [ finalAttrs.lispSystem ] else args.lispSystems or [ args.lispSystem ];
         myOrigSrc = utils.derivPath src;
         name = args.name or (lib.concatStringsSep "_" finalAttrs.lispSystems);
         getDepsShallow = drv: drv.passthru._origLispDependencies or [ ];
