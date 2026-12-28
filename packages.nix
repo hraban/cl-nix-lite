@@ -2855,7 +2855,7 @@ in
 
   parser-combinators-cl-ppcre = parser-combinators.overrideAttrs {
     name = "parser-combinators-cl-ppcre";
-    lispSystem = [
+    lispSystems = [
       "parser-combinators"
       "parser-combinators-cl-ppcre"
     ];
