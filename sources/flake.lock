@@ -3315,17 +3315,17 @@
     "quickhull": {
       "flake": false,
       "locked": {
-        "lastModified": 1700960675,
-        "narHash": "sha256-9a7TZFisUrep5iuF4F8U7+NRrko88dmchVq8NgTGJKA=",
-        "owner": "Shirakumo",
-        "repo": "quickhull",
-        "rev": "f128f178a659ca8e780c9afac390888d4ea5cf02",
-        "type": "github"
+        "lastModified": 1797547535,
+        "narHash": "sha256-LI61gLeOR7pMDoAlbDx8Ftl3WCW+zkh8KXj+E/9CvAY=",
+        "ref": "refs/heads/master",
+        "rev": "2b7d7100d9db385319b22281b73e3d432bd5e3cf",
+        "revCount": 35,
+        "type": "git",
+        "url": "https://shirakumo.org/project/quickhull.git"
       },
       "original": {
-        "owner": "Shirakumo",
-        "repo": "quickhull",
-        "type": "github"
+        "type": "git",
+        "url": "https://shirakumo.org/project/quickhull.git"
       }
     },
     "quri": {

@@ -898,7 +898,7 @@
       flake = false;
     };
     quickhull = {
-      url = "github:Shirakumo/quickhull";
+      url = "git+https://shirakumo.org/project/quickhull.git";
       flake = false;
     };
     quri = {
