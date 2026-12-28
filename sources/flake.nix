@@ -405,6 +405,10 @@
       url = "github:coalton-lang/coalton";
       flake = false;
     };
+    coalton-io = {
+      url = "github:Jason94/coalton-io";
+      flake = false;
+    };
     collectors = {
       url = "github:AccelerationNet/collectors";
       flake = false;
@@ -494,7 +498,7 @@
       flake = false;
     };
     eclector = {
-      url = "github:robert-strandh/eclector";
+      url = "github:s-expressionists/eclector";
       flake = false;
     };
     enchant = {

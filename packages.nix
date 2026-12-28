@@ -489,87 +489,84 @@ in
   coalton = lispDerivation (self: {
     lispSystem = "coalton";
     src = sources.coalton;
-    lispDependencies =
-      lib.optionals (hasSystem self "coalton") [
-        alexandria
-        computable-reals
-        concrete-syntax-tree
-        eclector
-        eclector-concrete-syntax-tree
-        float-features
-        fset
-        named-readtables
-        split-sequence
-        trivia
-        trivial-garbage
-        trivial-gray-streams
-      ]
-      ++ lib.optionals (hasSystem self [
-        "fractal"
-        "parallel-numerics"
-        "quil-coalton"
-        "raytrace"
-        "small-coalton-programs"
-        "thih-coalton"
-      ]) [ coalton ]
-      ++ lib.optionals (hasSystem self "coalton/doc") [
-        coalton
-        html-entities
-        yason
-        spinneret
-      ]
-      ++ lib.optionals (self.doCheck or false) (
-        lib.optionals (hasSystem self "coalton") [
-          fiasco
-          html-entities
-          yason
-          spinneret
-          # XXX: Removed because this causes CI checks to fail.
-          # coalton-examples
-        ]
-        ++ lib.optionals (hasSystem self [
-          "fractal"
-          "parallel-numerics"
-          "quil-coalton"
-          "raytrace"
-          "small-coalton-programs"
-          "thih-coalton"
-        ]) [ fiasco ]
-      );
+    lispDependencies = [
+      # coalton-compiler
+      alexandria
+      concrete-syntax-tree
+      eclector
+      eclector-concrete-syntax-tree
+      named-readtables
+      trivial-gray-streams
+
+      # coalton/library
+      float-features
+      trivial-garbage
+
+      # coalton/xmath
+      computable-reals
+    ]
+    ++ lib.optionals (self.doCheck or false) [
+      coalton-doc
+      coalton-testing
+      cl-ppcre
+      fiasco
+    ];
+
     preBuild =
       let
         testDirectories = [
+          "$PWD/examples/ablate"
+          "$PWD/examples/coalton-testing-example-project"
           "$PWD/examples/fractal"
+          "$PWD/examples/lorenz"
+          "$PWD/examples/mandelbrot"
           "$PWD/examples/parallel-numerics"
           "$PWD/examples/quil-coalton"
           "$PWD/examples/raytrace"
           "$PWD/examples/small-coalton-programs"
           "$PWD/examples/thih"
         ];
-        testPaths = lib.concatStringsSep ":" testDirectories;
       in
       ''
-        export CL_SOURCE_REGISTRY="${testPaths}:$CL_SOURCE_REGISTRY"
+        export CL_SOURCE_REGISTRY="${lib.concatStringsSep ":" testDirectories}:$CL_SOURCE_REGISTRY"
       '';
     meta.broken = final._lisp.name == "clasp";
   });
 
-  coalton-examples = coalton.overrideAttrs {
-    lispSystems = [
-      "fractal"
-      "parallel-numerics"
-      "quil-coalton"
-      "raytrace"
-      "small-coalton-programs"
-      "thih-coalton"
+  coalton-doc = coalton.overrideAttrs {
+    lispSystem = "coalton/doc";
+    lispDependencies = [
+      coalton
+      html-entities
+      yason
+      spinneret
     ];
-
-    # There's no sdl2 package to use with fractal.
-    # I don't feel like fixing this because I don't need the examples system.
-    meta.broken = true;
   };
 
-  coalton-doc = coalton.overrideAttrs { lispSystems = [ "coalton/doc" ]; };
+  coalton-testing = coalton.overrideAttrs {
+    lispSystem = "coalton/testing";
+    lispDependencies = [
+      coalton
+      alexandria
+      fiasco
+    ];
+  };
+
+  coalton-io = lispDerivation (self: {
+    lispSystem = "coalton-io";
+    src = sources.coalton-io;
+    lispDependencies = [
+      atomics
+      coalton
+      named-readtables
+      usocket
+      usocket-server
+    ]
+    ++ lib.optionals (self.doCheck or false) [
+      coalton-testing
+      fiasco
+    ];
+  });
 
   circular-streams = lispDerivation (self: {
     lispSystem = "circular-streams";
@@ -1723,33 +1720,35 @@ in
   eclector = lispDerivation (self: {
     lispSystem = "eclector";
     src = sources.eclector;
-    lispDependencies =
-      lib.optionals (hasSystem self "eclector") [
-        alexandria
-        closer-mop
-        acclimation
-      ]
-      ++ lib.optionals (hasSystem self "eclector-concrete-syntax-tree") [ concrete-syntax-tree ]
-      ++ lib.optionals (self.doCheck or false) [
-        alexandria
-        fiveam
-      ];
+    lispDependencies = [
+      alexandria
+      closer-mop
+      acclimation
+    ]
+    ++ lib.optionals (self.doCheck or false) [
+      alexandria
+      fiveam
+    ];
     # https://github.com/s-expressionists/Eclector/issues/90
     dontCheckForBrokenSymlinks = true;
     # Broken since update from `28d2944` to `1088a79`
     meta.broken = final._lisp.name == "clisp";
     # This directory is unneeded and it messes up some shebang filtering
-    # autodetectiong stuff on linux builds.
+    # autodetection stuff on linux builds.
     preBuild = "rm -rf tools-for-build";
   });
 
-  eclector-concrete-syntax-tree = eclector.overrideAttrs {
-    lispSystems = [
-      "eclector"
-      "eclector-concrete-syntax-tree"
-    ];
+  eclector-concrete-syntax-tree = eclector.overrideAttrs (self: {
+    lispSystem = "eclector-concrete-syntax-tree";
+    lispDependencies = [
+      eclector
+      alexandria
+      concrete-syntax-tree
+    ]
+    ++ lib.optionals (self.doCheck or false) [ fiveam ];
+
     name = "eclector-concrete-syntax-tree";
-  };
+  });
 
   enchant = lispDerivation {
     lispDependencies = [ cffi ];

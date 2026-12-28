@@ -1320,16 +1320,32 @@
     "coalton": {
       "flake": false,
       "locked": {
-        "lastModified": 1796279787,
-        "narHash": "sha256-PYAcZ9yCUdTgPesEZWW3ZOYoC706gabeWbf6MSogSas=",
+        "lastModified": 1797392019,
+        "narHash": "sha256-nHA1b074hw/z5ZXZjUPXpjIbYo9YOgbTuc05QFcjaL0=",
         "owner": "coalton-lang",
         "repo": "coalton",
-        "rev": "285da224e01b957c527c5832156705134724be60",
+        "rev": "db221e2c0278250218257bcad4b256bae9e3952d",
         "type": "github"
       },
       "original": {
         "owner": "coalton-lang",
         "repo": "coalton",
+        "type": "github"
+      }
+    },
+    "coalton-io": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797577242,
+        "narHash": "sha256-yysIhvr1jl161WSD8m4EzrvFwggtHe/kKQcDoYSDsQ0=",
+        "owner": "Jason94",
+        "repo": "coalton-io",
+        "rev": "d36ee380036556b108ab1d7f418d50d666997c3c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Jason94",
+        "repo": "coalton-io",
         "type": "github"
       }
     },
@@ -1688,13 +1704,13 @@
       "locked": {
         "lastModified": 1788012481,
         "narHash": "sha256-sgnCaCD9i5JNOiRTpQ0uyN3lQG+FHDjiKAn8MxTMxIc=",
-        "owner": "robert-strandh",
+        "owner": "s-expressionists",
         "repo": "eclector",
         "rev": "1088a7998f0d205da12ff48de7238b1008a31792",
         "type": "github"
       },
       "original": {
-        "owner": "robert-strandh",
+        "owner": "s-expressionists",
         "repo": "eclector",
         "type": "github"
       }
@@ -3509,6 +3525,7 @@
         "clunit": "clunit",
         "clunit2": "clunit2",
         "coalton": "coalton",
+        "coalton-io": "coalton-io",
         "collectors": "collectors",
         "colorize": "colorize",
         "common-doc": "common-doc",
