@@ -1320,11 +1320,11 @@
     "coalton": {
       "flake": false,
       "locked": {
-        "lastModified": 1796279787,
-        "narHash": "sha256-PYAcZ9yCUdTgPesEZWW3ZOYoC706gabeWbf6MSogSas=",
+        "lastModified": 1798358735,
+        "narHash": "sha256-ZeLUbgmqrxfz2a95wXlrMVt9VGW9jeIEkKKj+drCl5A=",
         "owner": "coalton-lang",
         "repo": "coalton",
-        "rev": "285da224e01b957c527c5832156705134724be60",
+        "rev": "4a88f90bfe748a42fe879a5e8ec3d8e87a266743",
         "type": "github"
       },
       "original": {
@@ -1336,15 +1336,15 @@
     "coalton-io": {
       "flake": false,
       "locked": {
-        "lastModified": 1795980952,
-        "narHash": "sha256-R8wZBDyU53jC7wIVXo47P3WGcBP28wtKlNlYfMQ/CyM=",
-        "owner": "Jason94",
+        "lastModified": 1796838601,
+        "narHash": "sha256-F8hUYCLM6SNVQnjYg0Zn+n1fkitRVQghrjdRaxzocLs=",
+        "owner": "judah-sotomayor",
         "repo": "coalton-io",
-        "rev": "d1bdef14616ccba154297f2aee72a0eff62523f8",
+        "rev": "60352680abeda1c008ae9022c36d03e51fff00e4",
         "type": "github"
       },
       "original": {
-        "owner": "Jason94",
+        "owner": "judah-sotomayor",
         "repo": "coalton-io",
         "type": "github"
       }
@@ -1704,13 +1704,13 @@
       "locked": {
         "lastModified": 1788012481,
         "narHash": "sha256-sgnCaCD9i5JNOiRTpQ0uyN3lQG+FHDjiKAn8MxTMxIc=",
-        "owner": "robert-strandh",
+        "owner": "s-expressionists",
         "repo": "eclector",
         "rev": "1088a7998f0d205da12ff48de7238b1008a31792",
         "type": "github"
       },
       "original": {
-        "owner": "robert-strandh",
+        "owner": "s-expressionists",
         "repo": "eclector",
         "type": "github"
       }

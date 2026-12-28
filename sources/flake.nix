@@ -498,7 +498,7 @@
       flake = false;
     };
     eclector = {
-      url = "github:robert-strandh/eclector";
+      url = "github:s-expressionists/eclector";
       flake = false;
     };
     enchant = {
