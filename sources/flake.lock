@@ -1320,11 +1320,11 @@
     "coalton": {
       "flake": false,
       "locked": {
-        "lastModified": 1798358735,
-        "narHash": "sha256-ZeLUbgmqrxfz2a95wXlrMVt9VGW9jeIEkKKj+drCl5A=",
+        "lastModified": 1797392019,
+        "narHash": "sha256-nHA1b074hw/z5ZXZjUPXpjIbYo9YOgbTuc05QFcjaL0=",
         "owner": "coalton-lang",
         "repo": "coalton",
-        "rev": "4a88f90bfe748a42fe879a5e8ec3d8e87a266743",
+        "rev": "db221e2c0278250218257bcad4b256bae9e3952d",
         "type": "github"
       },
       "original": {
@@ -1336,15 +1336,15 @@
     "coalton-io": {
       "flake": false,
       "locked": {
-        "lastModified": 1796838601,
-        "narHash": "sha256-F8hUYCLM6SNVQnjYg0Zn+n1fkitRVQghrjdRaxzocLs=",
-        "owner": "judah-sotomayor",
+        "lastModified": 1797577242,
+        "narHash": "sha256-yysIhvr1jl161WSD8m4EzrvFwggtHe/kKQcDoYSDsQ0=",
+        "owner": "Jason94",
         "repo": "coalton-io",
-        "rev": "60352680abeda1c008ae9022c36d03e51fff00e4",
+        "rev": "d36ee380036556b108ab1d7f418d50d666997c3c",
         "type": "github"
       },
       "original": {
-        "owner": "judah-sotomayor",
+        "owner": "Jason94",
         "repo": "coalton-io",
         "type": "github"
       }

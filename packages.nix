@@ -555,11 +555,10 @@ in
   coalton-io = lispDerivation (self: {
     lispSystem = "coalton-io";
     src = sources.coalton-io;
-    version = "0.3";
     lispDependencies = [
+      atomics
       coalton
       named-readtables
-      atomics
       usocket
       usocket-server
     ]
