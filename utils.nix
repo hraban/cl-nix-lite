@@ -144,8 +144,7 @@ rec {
           {
             abcl =
               file: "${lib.getExe lisp} --batch --noinform --noinit --nosystem --load ${wrapAbclToplevel file}";
-            ccl =
-              file: "${lib.getExe lisp} -n --batch --load ${lib.escapeShellArg file} --eval '(ccl::quit)'";
+            ccl = file: "${lib.getExe lisp} -n --batch --load ${lib.escapeShellArg file} --eval '(ccl::quit)'";
             clasp = file: "${lib.getExe lisp} --script ${lib.escapeShellArg file}";
             clisp = file: "${lib.getExe lisp} -E UTF-8 -norc ${lib.escapeShellArg file}";
             ecl = file: "${lib.getExe lisp} --shell ${lib.escapeShellArg file}";

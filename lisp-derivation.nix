@@ -86,17 +86,18 @@ let
         lispBuildOp ? (
           [ "asdf:make" ] ++ lib.optionals (lisp.name == "ecl") [ "asdf:operate 'asdf:lib-op" ]
         ),
+
+        lispDependencies ? [ ],
         src,
         ...
       }:
       assert (args ? lispSystem) != (args ? lispSystems);
       let
-        lispDependencies =
-          (args.lispDependencies or [ ])
-          # lispCheckDependencies is deprecated and will be removed in a
-          # future version.  Do not use.
-          ++ lib.optionals (finalAttrs.doCheck or false) (args.lispCheckDependencies or [ ]);
-        lispSystems = args.lispSystems or [ args.lispSystem ];
+        lispSystems =
+          if finalAttrs ? lispSystem then
+            [ finalAttrs.lispSystem ]
+          else
+            args.lispSystems or [ args.lispSystem ];
         myOrigSrc = utils.derivPath src;
         name = args.name or (lib.concatStringsSep "_" finalAttrs.lispSystems);
         getDepsShallow = drv: drv.passthru._origLispDependencies or [ ];
@@ -126,6 +127,9 @@ let
                     x.overrideAttrs (old: {
                       src = depthNode;
                       lispSystems = lib.uniqueStrings (old.lispSystems ++ depthSystems);
+                      lispDependencies = lib.unique (
+                        x.passthru._origLispDependencies ++ depthNode.passthru._origLispDependencies
+                      );
                     });
               };
           in
@@ -154,7 +158,10 @@ let
         src = deps.${myOrigSrc};
         passthru = {
           lisp = lisp;
-          _origLispDependencies = lispDependencies;
+          _origLispDependencies =
+            (finalAttrs.lispDependencies or lispDependencies)
+            # XXX: lispCheckDependencies is deprecated and will be removed.
+            ++ lib.optionals (finalAttrs.doCheck or false) (args.lispCheckDependencies or [ ]);
           _origLispSystems = lispSystems;
           _origSrc = myOrigSrc;
           _allDeps = myDeps;
