@@ -127,6 +127,9 @@ let
                     x.overrideAttrs (old: {
                       src = depthNode;
                       lispSystems = lib.uniqueStrings (old.lispSystems ++ depthSystems);
+                      lispDependencies = lib.unique (
+                        x.passthru._origLispDependencies ++ depthNode.passthru._origLispDependencies
+                      );
                     });
               };
           in
