@@ -1721,33 +1721,35 @@ in
   eclector = lispDerivation (self: {
     lispSystem = "eclector";
     src = sources.eclector;
-    lispDependencies =
-      lib.optionals (hasSystem self "eclector") [
-        alexandria
-        closer-mop
-        acclimation
-      ]
-      ++ lib.optionals (hasSystem self "eclector-concrete-syntax-tree") [ concrete-syntax-tree ]
-      ++ lib.optionals (self.doCheck or false) [
-        alexandria
-        fiveam
-      ];
+    lispDependencies = [
+      alexandria
+      closer-mop
+      acclimation
+    ]
+    ++ lib.optionals (self.doCheck or false) [
+      alexandria
+      fiveam
+    ];
     # https://github.com/s-expressionists/Eclector/issues/90
     dontCheckForBrokenSymlinks = true;
     # Broken since update from `28d2944` to `1088a79`
     meta.broken = final._lisp.name == "clisp";
     # This directory is unneeded and it messes up some shebang filtering
-    # autodetectiong stuff on linux builds.
+    # autodetection stuff on linux builds.
     preBuild = "rm -rf tools-for-build";
   });
 
-  eclector-concrete-syntax-tree = eclector.overrideAttrs {
-    lispSystems = [
-      "eclector"
-      "eclector-concrete-syntax-tree"
-    ];
+  eclector-concrete-syntax-tree = eclector.overrideAttrs (self: {
+    lispSystem = "eclector-concrete-syntax-tree";
+    lispDependencies = [
+      eclector
+      alexandria
+      concrete-syntax-tree
+    ]
+    ++ lib.optionals (self.doCheck or false) [ fiveam ];
+
     name = "eclector-concrete-syntax-tree";
-  };
+  });
 
   enchant = lispDerivation {
     lispDependencies = [ cffi ];
