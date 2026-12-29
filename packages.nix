@@ -482,7 +482,12 @@ in
     ++ lib.optionals (self.doCheck or false) [ eager-future2 ];
   });
 
-  chipz = lispify "chipz" [ ];
+  chipz = lispDerivation (self: {
+    lispSystem = "chipz";
+    src = sources.chipz;
+    # Broken since ca nixpkgs-unstable 2026/12
+    meta.broken = final._lisp.name == "clisp" && pkgs.stdenv.hostPlatform.isLinux;
+  });
 
   chunga = lispify "chunga" [ trivial-gray-streams ];
 
@@ -1052,6 +1057,8 @@ in
         cl-unicode
       ]
       ++ lib.optionals (self.doCheck or false) [ flexi-streams ];
+    # Hangs indefinitely since clasp update in nixpkgs-unstable ca 2026/12
+    meta.broken = (self.doCheck or false) && final._lisp.name == "clasp";
   });
 
   cl-ppcre-unicode = cl-ppcre.overrideAttrs {
@@ -2201,6 +2208,7 @@ in
     lispSystem = "iterate";
     src = sources.iterate;
     lispDependencies = lib.optionals ((self.doCheck or false) && (final._lisp.name != "sbcl")) [ rt ];
+    meta.broken = (self.doCheck or false) && (final._lisp.name == "clasp");
   });
 
   jonathan = lispDerivation (self: {
