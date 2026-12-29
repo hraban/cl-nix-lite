@@ -1464,11 +1464,11 @@
     "data-lens": {
       "flake": false,
       "locked": {
-        "lastModified": 1723451380,
-        "narHash": "sha256-sbSYdVPem2LEuf9liHxsXSD7QkL4qTgXa7bkNXKaWa0=",
+        "lastModified": 1751148157,
+        "narHash": "sha256-KnY+o6WdtI6+l5gYt2k6NIPalEEeS0I8YR3SFnsyvWY=",
         "owner": "fiddlerwoaroof",
         "repo": "data-lens",
-        "rev": "7618f95482d6216920b59e1725f36d4f44e314fa",
+        "rev": "184464a0170a82dceed3af3a2f28524193820a94",
         "type": "github"
       },
       "original": {
