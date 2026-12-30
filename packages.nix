@@ -416,7 +416,7 @@ in
       pkg-config
       gcc
     ];
-    propagatedBuildInputs = lib.optionals pkgs.stdenv.isDarwin [
+    propagatedBuildInputs = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
       # On Darwin, osicat needed access to the libtool package. I have a
       # feeling that’s because of CFFI, and CFFI should provide it, but
       # honestly I don’t know if this is the right place. Maybe I should just
@@ -1691,7 +1691,7 @@ in
     # got merged: https://github.com/NixOS/nixpkgs/pull/276506
     # No idea what’s wrong here, or even who’s wrong: ECL? eager-future2?
     # Update: now also broken on aarch64-darwin, not sure why or since when.
-    meta.broken = final._lisp.name == "ecl" && pkgs.stdenv.isDarwin;
+    meta.broken = final._lisp.name == "ecl" && pkgs.stdenv.hostPlatform.isDarwin;
   };
 
   easy-routes = lispDerivation (self: {
