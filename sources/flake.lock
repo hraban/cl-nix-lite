@@ -4774,10 +4774,9 @@
       "flake": false,
       "locked": {
         "lastModified": 1761567036,
-        "narHash": "sha256-rL4D7COvWxCUK/ZY6XYeEejydrhgrY/rk5TFQKVfiDo=",
+        "narHash": "sha256-C9WvTTp57UGCXE4wMuf3ysn/TRRov2wOZyB66OtKbTI=",
         "ref": "refs/heads/main",
-        "rev": "00527bb4d44c89a378eda740ef4a39c01d0b47d2",
-        "revCount": 267,
+        "rev": "afc24df4335574102a13ee41b0d37a723234d3af",
         "type": "git",
         "url": "https://codeberg.org/shinmera/3d-math.git"
       },
@@ -4790,10 +4789,9 @@
       "flake": false,
       "locked": {
         "lastModified": 1755786521,
-        "narHash": "sha256-MoRKMmKQ3QByrm3Ljgwh2U5821zMYXfXjbSusT1hoEY=",
+        "narHash": "sha256-+/1lLdPD7d2tMW+tH/Lb4LuHGKhbJUVtjEAo5tkfNUY=",
         "ref": "refs/heads/master",
-        "rev": "fc751c65b2285e971c348539bfbc3cbb58b253b0",
-        "revCount": 130,
+        "rev": "ff564949c46ab9674d6fcd84daf95aa91626e8f7",
         "type": "git",
         "url": "https://codeberg.org/shinmera/3d-vectors.git"
       },
