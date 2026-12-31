@@ -50,9 +50,6 @@ jobs:
       # by LRU.  They are the most important derivations.
       run: |
         nix build -L --no-link .#sources
-    - name: nix-build error output
-      if: always()
-      run: "cat /tmp/nix-build.out"
 
   nocommit:
     runs-on: ubuntu-latest
