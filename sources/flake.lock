@@ -2164,11 +2164,11 @@
     "http-body": {
       "flake": false,
       "locked": {
-        "lastModified": 1565499881,
-        "narHash": "sha256-4n/aq/OntjQEzSaJTl8Rv8QJMBpJstTiz40cU+ggj00=",
+        "lastModified": 1797521401,
+        "narHash": "sha256-Lb9bhh5kooZts563gF1a7KyHucVDMrr+jCGfqZs3Byo=",
         "owner": "fukamachi",
         "repo": "http-body",
-        "rev": "3e4bedd6a9d9bc4e1dc0a45e5b55360ae30fd388",
+        "rev": "8937c8aef02d50c6b0db4f66bec9edebad50ca3b",
         "type": "github"
       },
       "original": {
